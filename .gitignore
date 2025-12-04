@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+/tfenv
+
+# Node.js
+node_modules/
+npm-debug.log
+
+# Data and Models (DO NOT UPLOAD THESE)
+/data/
+/ml_model/checkpoints/
+/backend/trained_models/
+/Raw Dataset/
+/dataset/
+/frames_dataset/
+ml_model/data/
+
+
+
+# IDE specific
+.vscode/
+.idea/
+.DS_Store
