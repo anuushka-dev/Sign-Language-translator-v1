@@ -70,6 +70,15 @@ npm start
 - Complete deployment (Vercel + Render)
 - Mobile application version
 
+- ## Note on Project Evolution
+
+This repository contains an earlier prototype built using
+TensorFlow and a MobileNet-based hybrid architecture.
+
+A more advanced PyTorch-based multimodal version with
+confusion-aware curriculum learning is currently under development.
+
+
 ## ⭐ Support
 If you find this project useful, please consider giving it a ⭐ star.
 
