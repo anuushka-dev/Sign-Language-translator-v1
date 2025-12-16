@@ -1,6 +1,6 @@
                                                                                                     # Sign-Language-translator
 
-# ✋ Sign Language Translator (Real-Time ASL Recognition)
+# ✋ Sign Language Translator
 
 A real-time Sign Language Translator that converts ASL hand gestures into text using a deep learning model, MediaPipe hand tracking and a React + Flask WebSocket pipeline. This was originally a team project, and this repository contains my enhanced backend + model version. The frontend was developed by the team.
 
