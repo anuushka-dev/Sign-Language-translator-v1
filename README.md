@@ -64,11 +64,6 @@ npm start
 
 *(Frontend interface was developed by the team.)*
 
-## 🔮 Future Improvements
-- Sentence formation and continuous gesture detection
-- Support for ISL / BSL gesture models
-- Complete deployment (Vercel + Render)
-- Mobile application version
 
 - ## Note on Project Evolution
 
