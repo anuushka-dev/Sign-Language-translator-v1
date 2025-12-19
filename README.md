@@ -1,10 +1,10 @@
                                                                                                     # Sign-Language-translator
 
-# ✋ Sign Language Translator
+#  Sign Language Translator
 
 A real-time Sign Language Translator that converts ASL hand gestures into text using a deep learning model, MediaPipe hand tracking and a React + Flask WebSocket pipeline. This was originally a team project, and this repository contains my enhanced backend + model version. The frontend was developed by the team.
 
-## 🚀 Features
+##  Features
 - Real-time gesture recognition
 - MediaPipe hand detection & automatic hand region cropping
 - MobileNetV2 model with transfer learning
@@ -13,14 +13,14 @@ A real-time Sign Language Translator that converts ASL hand gestures into text u
 - Text-to-Speech (English and Hindi translation support)
 - Supports A-Z + space + delete + nothing
 
-## 🧠 Tech Stack
+##  Tech Stack
 - **Frontend:** React.js, Socket.io Client (Team developed)
 - **Backend:** Flask, Flask-SocketIO, CORS
 - **Model:** TensorFlow / Keras (MobileNetV2)
 - **Hand Detection:** MediaPipe Hands, OpenCV
 - **TTS & Translation:** pyttsx3, GoogleTranslator
 
-## 📂 Project Structure
+##  Project Structure
 ```
 sign-language-translator/
 │── backend/
@@ -33,12 +33,12 @@ sign-language-translator/
 │── .gitignore
 ```
 
-## 🧪 Model Training
+##  Model Training
 ```bash
 python ml_model/model.py
 ```
 
-## 🏃 Run Locally
+##  Run Locally
 
 ### Backend
 ```bash
@@ -54,7 +54,7 @@ npm install
 npm start
 ```
 
-## 🧑‍💻 My Contribution
+##  My Contribution
 - MobileNetV2 model building and training
 - MediaPipe hand ROI extraction and preprocessing
 - Backend real-time prediction pipeline (Flask + WebSocket)
@@ -79,8 +79,8 @@ A more advanced PyTorch-based multimodal version with
 confusion-aware curriculum learning is currently under development.
 
 
-## ⭐ Support
-If you find this project useful, please consider giving it a ⭐ star.
+##  Support
+If you find this project useful, please consider giving it a  star.
 
-## 📜 License
+##  License
 MIT License
