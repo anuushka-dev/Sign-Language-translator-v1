@@ -1,81 +1,41 @@
-                                                                                                    # Sign-Language-translator
+# Sign Language Translator · First version
 
-#  Sign Language Translator
+A team project for recognizing individual ASL alphabet signs from webcam images. This version uses a MobileNetV2 classifier with a Flask and Socket.IO backend. The [next version](https://github.com/anuushka-dev/Sign-Language-Translator) explores a PyTorch model that also uses hand landmarks.
 
-A real-time Sign Language Translator that converts ASL hand gestures into text using a deep learning model, MediaPipe hand tracking and a React + Flask WebSocket pipeline. This was originally a team project, and this repository contains my enhanced backend + model version. The frontend was developed by the team.
+## My contribution
 
-##  Features
-- Real-time gesture recognition
-- MediaPipe hand detection & automatic hand region cropping
-- MobileNetV2 model with transfer learning
-- React frontend (team built) for real-time UI display
-- Flask + Socket.IO real-time backend prediction
-- Text-to-Speech (English and Hindi translation support)
-- Supports A-Z + space + delete + nothing
+I worked on the model and backend. I trained the classifier, used MediaPipe to locate and crop hands, connected the prediction service to the React interface and integrated speech output and Hindi translation. The team built the frontend.
 
-##  Tech Stack
-- **Frontend:** React.js, Socket.io Client (Team developed)
-- **Backend:** Flask, Flask-SocketIO, CORS
-- **Model:** TensorFlow / Keras (MobileNetV2)
-- **Hand Detection:** MediaPipe Hands, OpenCV
-- **TTS & Translation:** pyttsx3, GoogleTranslator
+## Repository guide
 
-##  Project Structure
-```
-sign-language-translator/
-│── backend/
-│   └── app.py
-│── ml_model/
-│   ├── model.py
-│   └── trained_model/
-│── frontend/   # team UI code
-│── README.md
-│── .gitignore
-```
+| Component | Role |
+| --- | --- |
+| [Training](ml_model/model.py) | Fine-tunes an image classifier with TensorFlow and Keras. |
+| [API](backend/app.py) | Processes frames, returns predictions through Socket.IO and handles speech requests. |
+| [Web client](frontend/src/App.js) | Displays the webcam and recognition results. |
 
-##  Model Training
-```bash
-python ml_model/model.py
-```
+## Local setup
 
-##  Run Locally
+The dataset and trained model are external to this repository. The backend expects a compatible checkpoint at `ml_model/trained_model/asl_model_mobilenet.h5`. The training script writes `asl_image_model.h5` relative to its working directory. If retraining, update the dataset path, create the output directory and check that the model’s classes match the backend before pointing it to the new file.
 
-### Backend
-```bash
+From the repository root, activate a Python virtual environment and start the backend.
+
+```sh
 cd backend
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-### Frontend
-```bash
+In another terminal at the repository root, run the client.
+
+```sh
 cd frontend
-npm install
+npm ci
 npm start
 ```
 
-##  My Contribution
-- MobileNetV2 model building and training
-- MediaPipe hand ROI extraction and preprocessing
-- Backend real-time prediction pipeline (Flask + WebSocket)
-- Integrated TTS + Hindi translation
-- Project restructuring & documentation
-- GitHub repository management
+Use the development server on a trusted local machine. The recognizer handles individual signs. Continuous ASL translation requires additional modeling of movement and context.
 
-*(Frontend interface was developed by the team.)*
+## License
 
-
-- ## Note on Project Evolution
-
-This repository contains an earlier prototype built using
-TensorFlow and a MobileNet-based hybrid architecture.
-
-A more advanced PyTorch-based multimodal version with
-confusion-aware curriculum learning is currently under development.
-
-
-##  Support
-If you find this project useful, please consider giving it a  star.
-
-##  License
-MIT License
+MIT License.
