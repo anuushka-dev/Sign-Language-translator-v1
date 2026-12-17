@@ -5,8 +5,8 @@ import io from 'socket.io-client';
 import Webcam from 'react-webcam';
 import axios from 'axios';
 
-// Initialize socket connection
-const socket = io('http://localhost:5001'); // Your backend URL
+const preview = process.env.REACT_APP_PREVIEW === 'true';
+const socket = preview ? null : io('http://localhost:5001');
 
 function App() {
   const [prediction, setPrediction] = useState('');
@@ -15,7 +15,7 @@ function App() {
   const webcamRef = useRef(null);
 
   const captureFrame = useCallback(() => {
-    if (webcamRef.current) {
+    if (socket && webcamRef.current) {
         const imageSrc = webcamRef.current.getScreenshot();
         if (imageSrc) {
           socket.emit('image', imageSrc);
@@ -25,6 +25,7 @@ function App() {
 
   // Set up interval to send frames to the backend
   useEffect(() => {
+    if (!socket) return;
     const interval = setInterval(() => {
       captureFrame();
     }, 500); // Slowed down slightly for better performance
@@ -33,6 +34,7 @@ function App() {
 
   // Listen for predictions from the backend
   useEffect(() => {
+    if (!socket) return;
     socket.on('prediction', (data) => {
       setPrediction(data.class);
     });
@@ -58,7 +60,7 @@ function App() {
 
 
   const handleSpeak = () => {
-    if (sentence.trim() !== '') {
+    if (!preview && sentence.trim() !== '') {
       axios.post('http://localhost:5001/speak', { text: sentence, lang: language });
     }
   };
@@ -67,27 +69,32 @@ function App() {
     <div className="bg-gray-900 min-h-screen text-white flex flex-col items-center p-4 sm:p-6 lg:p-8 font-sans">
       <header className="w-full max-w-6xl mb-6 text-center">
         <h1 className="text-4xl sm:text-5xl font-bold text-teal-400">Sign Language Translator</h1>
-        <p className="text-gray-400 mt-2">Real-time sign to text and speech conversion</p>
+        <p className="text-gray-400 mt-2">{preview ? 'Practice mode · Camera, recognition and speech are off' : 'Real-time sign to text and speech conversion'}</p>
       </header>
       
       <main className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl">
         {/* Left Side: Webcam and Prediction */}
         <div className="flex-1 flex flex-col items-center bg-gray-800 p-6 rounded-2xl shadow-2xl border border-gray-700">
-          <h2 className="text-2xl font-semibold mb-4 text-gray-300">Live Feed</h2>
-          <div className="w-full aspect-video bg-gray-900 rounded-xl overflow-hidden shadow-inner">
-            <Webcam
-              audio={false}
-              ref={webcamRef}
-              screenshotFormat="image/jpeg"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="mt-4 text-center w-full">
+          <h2 className="text-2xl font-semibold mb-4 text-gray-300">{preview ? 'Choose a letter' : 'Live Feed'}</h2>
+          {preview ? (
+            <div className="grid grid-cols-6 gap-2">
+              {Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ', letter => (
+                <button key={letter} onClick={() => setSentence(s => s + letter)}
+                  className="rounded-lg bg-gray-700 p-2 hover:bg-teal-600">{letter}</button>
+              ))}
+            </div>
+          ) : (
+            <div className="w-full aspect-video bg-gray-900 rounded-xl overflow-hidden shadow-inner">
+              <Webcam audio={false} ref={webcamRef} screenshotFormat="image/jpeg"
+                className="w-full h-full object-cover" />
+            </div>
+          )}
+          {!preview && <div className="mt-4 text-center w-full">
              <p className="text-gray-400">Recognized Gesture</p>
              <p className="text-5xl font-mono text-teal-400 h-16 flex items-center justify-center transition-all duration-300">
                 {prediction || '...'}
              </p>
-          </div>
+          </div>}
         </div>
 
         {/* Right Side: Sentence and Controls */}
@@ -103,7 +110,7 @@ function App() {
             <button onClick={() => setSentence('')} className="bg-gray-600 hover:bg-gray-700 p-3 rounded-lg text-lg font-semibold transition-transform transform hover:scale-105 shadow-md">Clear</button>
           </div>
 
-          <div className="w-full mb-6">
+          {!preview && <div className="w-full mb-6">
             <label htmlFor="language-select" className="block text-lg font-medium mb-2 text-gray-400">Language</label>
             <select 
               id="language-select"
@@ -114,11 +121,11 @@ function App() {
               <option value="en">English</option>
               <option value="hi">Hindi</option>
             </select>
-          </div>
-          
-          <button onClick={handleSpeak} className="w-full bg-teal-600 hover:bg-teal-700 p-4 rounded-lg text-xl font-bold transition-transform transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+          </div>}
+
+          {!preview && <button onClick={handleSpeak} className="w-full bg-teal-600 hover:bg-teal-700 p-4 rounded-lg text-xl font-bold transition-transform transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
             <span role="img" aria-label="speaker">🔊</span> Speak
-          </button>
+          </button>}
         </div>
       </main>
     </div>

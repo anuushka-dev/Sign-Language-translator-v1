@@ -2,6 +2,18 @@
 
 A team project for recognizing individual ASL alphabet signs from webcam images. This version uses a MobileNetV2 classifier with a Flask and Socket.IO backend. The [next version](https://github.com/anuushka-dev/Sign-Language-Translator) explores a PyTorch model that also uses hand landmarks.
 
+## Run in GitHub Codespaces
+
+[Open ASL practice in Codespaces](https://codespaces.new/anuushka-dev/Sign-Language-translator-v1). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+When the server is ready, open **Ports → 5173 → Open in Browser**. Choose letters to build a sentence and try **Space**, **Delete** and **Clear**. Practice mode keeps the camera, Socket.IO connection and speech off. See [local setup](#local-setup) for recognition with a trained checkpoint.
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## My contribution
 
 I worked on the model and backend. I trained the classifier, used MediaPipe to locate and crop hands, connected the prediction service to the React interface and integrated speech output and Hindi translation. The team built the frontend.
